@@ -1,0 +1,6 @@
+1) Home - Empty:https://www.figma.com/design/dY7WJK9dseSahj1NJszo5Y/Expense-Splitter--Community-?node-id=26-45&t=oNB464L6QHKYsNpp-4
+2) Home - New Group:https://www.figma.com/design/dY7WJK9dseSahj1NJszo5Y/Expense-Splitter--Community-?node-id=26-53&t=oNB464L6QHKYsNpp-4
+3) Home (with groups):https://www.figma.com/design/dY7WJK9dseSahj1NJszo5Y/Expense-Splitter--Community-?node-id=26-35&t=oNB464L6QHKYsNpp-4
+4) Add Expense:https://www.figma.com/design/dY7WJK9dseSahj1NJszo5Y/Expense-Splitter--Community-?node-id=26-2&t=oNB464L6QHKYsNpp-4
+5) Add Expense - Errors:https://www.figma.com/design/dY7WJK9dseSahj1NJszo5Y/Expense-Splitter--Community-?node-id=26-99&t=oNB464L6QHKYsNpp-4
+6) Receipt:https://www.figma.com/design/dY7WJK9dseSahj1NJszo5Y/Expense-Splitter--Community-?node-id=26-71&t=oNB464L6QHKYsNpp-4

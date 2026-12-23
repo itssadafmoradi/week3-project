@@ -16,12 +16,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.window.Dialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,6 +42,7 @@ import com.mse.expensesplit.ui.components.SecondaryButton
 import com.mse.expensesplit.ui.components.TextInput
 import com.mse.expensesplit.ui.theme.Dimens
 import com.mse.expensesplit.ui.theme.ExpenseSplitTheme
+import androidx.compose.ui.unit.dp
 
 /**
  * Home screen: list of groups. A group is a trip, flat-share, or any
@@ -54,12 +58,22 @@ fun HomeScreen(
     var showCreateDialog by remember { mutableStateOf(false) }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
-            TopAppBar(title = { Text("گروه‌ها") })
+            TopAppBar(
+                title = { Text("گروه‌ها") },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                )
+            )
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { showCreateDialog = true }
+                onClick = { showCreateDialog = true },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                elevation = FloatingActionButtonDefaults.elevation()
             ) {
                 Icon(Icons.Filled.Add, contentDescription = "New group")
             }
@@ -75,6 +89,7 @@ fun HomeScreen(
                 Text(
                     text = "No groups yet.\nTap the + button to create one.",
                     style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
             }
@@ -116,16 +131,29 @@ fun GroupRow(
     androidx.compose.material3.Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 0.dp,
+        tonalElevation = 0.dp
     ) {
         ListItem(
-            headlineContent = { Text(group.name, style = MaterialTheme.typography.titleMedium) },
+            headlineContent = {
+                Text(
+                    group.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
             supportingContent = {
                 Text(
                     "${group.members.size} members · ${group.expenses.size} expenses",
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-            }
+            },
+            colors = ListItemDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.surface
+            )
         )
     }
 }
@@ -156,7 +184,11 @@ private fun CreateGroupDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Dimens.spacingMd)
             ) {
-                Text("New Group", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    "New Group",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
                 TextInput(
                     label = "Group name",
                     value = name,
